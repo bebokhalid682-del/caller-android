@@ -21,6 +21,7 @@ class MainActivity : AppCompatActivity() {
         val pad = (16 * resources.displayMetrics.density).toInt()
         fun field(hint: String, value: String, type: Int = InputType.TYPE_CLASS_TEXT) =
             EditText(this).apply { this.hint = hint; setText(value); inputType = type; layoutDirection = View.LAYOUT_DIRECTION_LTR; gravity = Gravity.START }
+        fun label(t: String) = TextView(this).apply { text = t; textSize = 16f; setPadding(0, pad, 0, 0) }
         val hostF = field("عنوان الكمبيوتر مثل 192.168.1.20", host)
         val portF = field("المنفذ", port, InputType.TYPE_CLASS_NUMBER)
         val keyF = field("رمز الاقتران", key, InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD)
@@ -43,7 +44,12 @@ class MainActivity : AppCompatActivity() {
         setContentView(ScrollView(this).apply {
             addView(LinearLayout(this@MainActivity).apply {
                 orientation = LinearLayout.VERTICAL; setPadding(pad, pad, pad, pad)
-                listOf(hostF, portF, keyF, saveB, testB, permB, status).forEach { addView(it) }
+                listOf(
+                    label("عنوان IP لكمبيوتر الكاشير (مثل 192.168.1.20)"), hostF,
+                    label("المنفذ (9124)"), portF,
+                    label("رمز الاقتران (نفس pairingKey في config.json)"), keyF,
+                    saveB, testB, permB, status,
+                ).forEach { addView(it) }
             })
         })
         if (!hasPermission()) askPermission()

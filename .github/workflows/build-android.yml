@@ -54,10 +54,10 @@ jobs:
 
       - name: Locate Gradle files
         run: |
-          echo "App directory:"
-          ls -la app
           echo "All Gradle files:"
           find . -name "*.gradle.kts" -type f
+          echo "App build file:"
+          cat app/build.gradle.kts
 
       - name: Build Debug APK
         run: gradle -p "$GITHUB_WORKSPACE" :app:assembleDebug

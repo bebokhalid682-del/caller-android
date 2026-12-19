@@ -27,13 +27,15 @@ jobs:
         with:
           gradle-version: '8.7'
 
-      - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
+      - name: Check Android SDK
+        run: |
+          echo "ANDROID_HOME=$ANDROID_HOME"
+          sdkmanager --version
 
       - name: Accept Android licenses
         run: yes | sdkmanager --licenses || true
 
-      - name: Install Android SDK 35
+      - name: Install Android SDK
         run: |
           sdkmanager --install "platforms;android-35" "build-tools;35.0.0"
 

@@ -47,12 +47,17 @@ jobs:
           echo "Found: $SDKMANAGER"
 
 
+
       - name: Install Android SDK packages
+        shell: bash
         run: |
-          sdkmanager --install \
+          yes | "$SDKMANAGER" --sdk_root="$SDK_ROOT" --licenses || true
+
+          "$SDKMANAGER" --sdk_root="$SDK_ROOT" --install \
             "platform-tools" \
             "platforms;android-35" \
             "build-tools;35.0.0"
+
 
       - name: Verify project files
         run: |

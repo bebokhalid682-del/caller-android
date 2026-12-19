@@ -66,7 +66,10 @@ jobs:
           test -f app/src/main/AndroidManifest.xml
 
       - name: Build APK
-        run: gradle :app:assembleDebug
+        run: |
+          gradle :app:assembleDebug \
+            -Pandroid.useAndroidX=true \
+            -Pandroid.enableJetifier=true
 
       - name: Upload APK
         uses: actions/upload-artifact@v4

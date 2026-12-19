@@ -46,9 +46,14 @@ jobs:
           yes | "$SDKMANAGER" --licenses || true
           "$SDKMANAGER" --install "platforms;android-35" "build-tools;35.0.0"
 
+      - name: Show project location
+        run: |
+          pwd
+          ls -la
+          find . -maxdepth 3 -name settings.gradle.kts
+
       - name: Build Debug APK
-        run: gradle :app:assembleDebug
-        working-directory: caller-android
+        run: gradle -p "$GITHUB_WORKSPACE/caller-android" :app:assembleDebug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4

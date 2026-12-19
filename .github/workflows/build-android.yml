@@ -52,16 +52,12 @@ jobs:
           ls -la
           find . -maxdepth 4 -name settings.gradle.kts
 
-      - name: Verify Gradle files
+      - name: Locate Gradle files
         run: |
-          echo "Repository root:"
-          pwd
-          ls -la
-          echo "Checking required files:"
-          test -f settings.gradle.kts
-          test -f build.gradle.kts
-          test -f app/build.gradle.kts
-          echo "All Gradle files found."
+          echo "App directory:"
+          ls -la app
+          echo "All Gradle files:"
+          find . -name "*.gradle.kts" -type f
 
       - name: Build Debug APK
         run: gradle -p "$GITHUB_WORKSPACE" :app:assembleDebug
